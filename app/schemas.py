@@ -19,7 +19,7 @@ class HealthResponse(BaseModel):
 
 
 class TeamBase(BaseModel):
-    name: TeamName = Field(examples=["Dinamo Trešnjevka"])
+    name: TeamName = Field(examples=["Savski Vukovi"])
     city: City | None = Field(default=None, examples=["Zagreb"])
 
 
@@ -43,7 +43,7 @@ class TeamRef(BaseModel):
     model_config = ConfigDict(from_attributes=True)
 
     id: int = Field(examples=[1])
-    name: str = Field(examples=["Dinamo Trešnjevka"])
+    name: str = Field(examples=["Savski Vukovi"])
 
 
 # --- Matches -------------------------------------------------------------
@@ -87,6 +87,22 @@ class MatchRead(BaseModel):
     home_goals: int | None = Field(examples=[2])
     away_goals: int | None = Field(examples=[1])
     played: bool = Field(examples=[True])
+
+
+class StandingRead(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    position: int = Field(examples=[1])
+    team_id: int = Field(examples=[1])
+    team_name: str = Field(examples=["Savski Vukovi"])
+    played: int = Field(examples=[4])
+    won: int = Field(examples=[3])
+    drawn: int = Field(examples=[1])
+    lost: int = Field(examples=[0])
+    goals_for: int = Field(examples=[9])
+    goals_against: int = Field(examples=[3])
+    goal_difference: int = Field(examples=[6])
+    points: int = Field(examples=[10])
 
 
 class MatchPage(BaseModel):

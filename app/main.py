@@ -4,7 +4,7 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI
 
 from app.database import Base, engine
-from app.routers import matches, teams
+from app.routers import matches, standings, teams
 from app.schemas import HealthResponse
 
 TAGS_METADATA = [
@@ -14,6 +14,7 @@ TAGS_METADATA = [
         "name": "matches",
         "description": "Fixtures and results. A match without a score is not played yet.",
     },
+    {"name": "standings", "description": "League table derived from played matches."},
 ]
 
 
@@ -35,6 +36,7 @@ app = FastAPI(
 
 app.include_router(teams.router)
 app.include_router(matches.router)
+app.include_router(standings.router)
 
 
 @app.get("/health", response_model=HealthResponse, tags=["health"], summary="Health check")
