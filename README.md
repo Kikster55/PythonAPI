@@ -1,6 +1,6 @@
 # Football League API
 
-[![CI](https://github.com/Kikster55/football-league-api/actions/workflows/ci.yml/badge.svg)](https://github.com/Kikster55/football-league-api/actions/workflows/ci.yml)
+[![CI](https://github.com/Kikster55/PythonAPI/actions/workflows/ci.yml/badge.svg)](https://github.com/Kikster55/PythonAPI/actions/workflows/ci.yml)
 ![Python 3.12](https://img.shields.io/badge/python-3.12-blue)
 
 A small REST API for running a recreational football league: manage teams, schedule
