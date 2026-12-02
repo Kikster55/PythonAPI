@@ -1,9 +1,9 @@
 from fastapi import APIRouter, Depends, HTTPException, status
-from sqlalchemy import func, select
+from sqlalchemy import func, or_, select
 from sqlalchemy.orm import Session
 
 from app.database import get_db
-from app.models import Team
+from app.models import Match, Team
 from app.schemas import ErrorResponse, TeamCreate, TeamRead, TeamUpdate
 
 router = APIRouter(prefix="/teams", tags=["teams"])
@@ -74,9 +74,19 @@ def update_team(team_id: int, payload: TeamUpdate, db: Session = Depends(get_db)
     "/{team_id}",
     status_code=status.HTTP_204_NO_CONTENT,
     summary="Delete a team",
-    responses=NOT_FOUND,
+    responses={**NOT_FOUND, **CONFLICT},
 )
 def delete_team(team_id: int, db: Session = Depends(get_db)) -> None:
     team = get_team_or_404(db, team_id)
+    has_matches = db.scalar(
+        select(Match.id)
+        .where(or_(Match.home_team_id == team_id, Match.away_team_id == team_id))
+        .limit(1)
+    )
+    if has_matches is not None:
+        raise HTTPException(
+            status.HTTP_409_CONFLICT,
+            f"Team {team_id} has matches and cannot be deleted; delete its matches first",
+        )
     db.delete(team)
     db.commit()
